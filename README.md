@@ -1,6 +1,6 @@
 # RealHand Writer - 真实手写模拟器
 
-[![Star Count](https://img.shields.io/github/stars/YOUR_USERNAME/RealHandWriter?style=social)](https://github.com/YOUR_USERNAME/RealHandWriter/stargazers)
+[![Star Count](https://img.shields.io/github/stars/eeeeeaH/RealHandWriter?style=social)](https://github.com/eeeeeaH/RealHandWriter/stargazers)
 
 一个逼真的手写模拟器，支持多种字体、笔触效果，可用于生成手写风格的文档、图片等。
 
@@ -58,7 +58,7 @@ RealHand Writer2/
 
 ```bash
 # 克隆项目
-git clone https://github.com/YOUR_USERNAME/RealHandWriter.git
+git clone https://github.com/eeeeeaH/RealHandWriter.git
 cd RealHandWriter
 
 # 安装依赖
@@ -108,7 +108,7 @@ MIT License
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=YOUR_USERNAME/RealHandWriter&type=Date)](https://star-history.com/#YOUR_USERNAME/RealHandWriter&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=eeeeeaH/RealHandWriter&type=Date)](https://star-history.com/#eeeeeaH/RealHandWriter&Date)
 
 ---
 
