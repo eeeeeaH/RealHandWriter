@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "server": {
+    "port": 3001,
+    "host": "localhost"
+  },
+  "font": {
+    "current": "",
+    "size": 24,
+    "lineHeight": 1.5,
+    "letterSpacing": 0,
+    "align": "left"
+  },
+  "effects": {
+    "jitter": 6,
+    "inkSpread": 4,
+    "smudge": 0,
+    "randomRotate": 8,
+    "alignChaosLeft": 18,
+    "charFloat": 22
+  },
+  "canvas": {
+    "width": 800,
+    "height": 1000,
+    "background": "blank",
+    "backgroundImage": null
+  },
+  "export": {
+    "format": "png",
+    "quality": 1.0,
+    "scale": 2
+  }
+}

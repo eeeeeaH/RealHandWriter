@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+out/
+
+# Config (user-specific)
+config/user.json
+
+# Logs
+*.log
+logs/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Electron
+*.local
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Backend fonts (distributed separately)
+# src/backend/fonts/*.ttf
+
+# Temporary files
+*.tmp
+*.temp
+.cache/

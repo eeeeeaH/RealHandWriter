@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RealHand Writer - 真实手写模拟器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        'primary-hover': '#818cf8',
+                        accent: '#f59e0b',
+                        surface: '#1f2937',
+                        'surface-dark': '#111827',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部工具栏 -->
+        <header class="toolbar">
+            <h1 class="logo">RealHand Writer</h1>
+            <div class="toolbar-actions">
+                <button class="btn btn-secondary" id="btnExportSettings">
+                    <span class="icon">⚙️</span> 导出设置
+                </button>
+                <button class="btn btn-secondary" id="btnSkew">
+                    <span class="icon">🔀</span> 斜切
+                </button>
+                <button class="btn btn-primary" id="btnExport">
+                    <span class="icon">📤</span> 导出图片
+                </button>
+            </div>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 左侧面板 -->
+            <aside class="left-panel">
+                <!-- 字体选择 -->
+                <section class="panel-section">
+                    <h3 class="section-title">字体选择</h3>
+                    <div class="font-selector">
+                        <select id="fontSelect" class="select">
+                            <option value="">选择字体...</option>
+                        </select>
+                        <div class="font-preview" id="fontPreview">预览文字示例</div>
+                    </div>
+                </section>
+
+                <!-- 背景选择 -->
+                <section class="panel-section">
+                    <h3 class="section-title">背景选择</h3>
+                    <div class="background-grid" id="backgroundGrid">
+                        <div class="bg-item active" data-bg="custom">
+                            <div class="bg-preview bg-custom" id="bgPreviewCustom"></div>
+                            <span>背景1</span>
+                        </div>
+                        <div class="bg-item" data-bg="custom2">
+                            <div class="bg-preview bg-custom-2"></div>
+                            <span>背景2</span>
+                        </div>
+                        <div class="bg-item" data-bg="custom3">
+                            <div class="bg-preview bg-custom-3"></div>
+                            <span>背景3</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 排版控制 -->
+                <section class="panel-section">
+                    <h3 class="section-title">排版控制</h3>
+                    <div class="control-group">
+                        <label>
+                            字号: <span id="fontSizeValue">24</span>pt
+                            <input type="range" id="fontSize" min="8" max="72" value="24">
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <label>
+                            行距: <span id="lineHeightValue">1.5</span>倍
+                            <input type="range" id="lineHeight" min="1.0" max="3.0" step="0.1" value="1.5">
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <label>
+                            字间距: <span id="letterSpacingValue">0</span>%
+                            <input type="range" id="letterSpacing" min="-20" max="50" value="0">
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <label>
+                            缩进混乱: <span id="alignChaosLeftValue">0</span>%
+                            <input type="range" id="alignChaosLeft" min="0" max="100" value="0">
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <label>
+                            单字起伏: <span id="charFloatValue">0</span>%
+                            <input type="range" id="charFloat" min="0" max="100" value="0">
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <label>对齐方式</label>
+                        <div class="btn-group">
+                            <button class="btn btn-sm align-btn active" data-align="left">左对齐</button>
+                            <button class="btn btn-sm align-btn" data-align="center">居中</button>
+                            <button class="btn btn-sm align-btn" data-align="right">右对齐</button>
+                            <button class="btn btn-sm align-btn" data-align="default">默认</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 效果增强 -->
+                <section class="panel-section">
+                    <h3 class="section-title">效果增强</h3>
+                    <div class="control-group">
+                        <label>
+                            笔画抖动: <span id="jitterValue">0</span>%
+                            <input type="range" id="jitter" min="0" max="100" value="0">
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <label>
+                            墨水扩散: <span id="inkSpreadValue">0</span>%
+                            <input type="range" id="inkSpread" min="0" max="100" value="0">
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <label>
+                            涂抹痕迹: <span id="smudgeValue">0</span>%
+                            <input type="range" id="smudge" min="0" max="100" value="0">
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <label>
+                            随机旋转: <span id="randomRotateValue">0</span>°
+                            <input type="range" id="randomRotate" min="0" max="10" value="0">
+                        </label>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- 中间画布区 -->
+            <div class="canvas-area">
+                <div class="canvas-hint" id="canvasHint">
+                    直接点击画布创建文本区域
+                </div>
+                <div class="skew-controls" id="skewControls" style="display:none">
+                    <button class="btn btn-sm btn-primary" id="btnCompleteSkew">完成斜切</button>
+                    <button class="btn btn-sm" id="btnCancelSkew">取消</button>
+                    <span class="skew-hint">拖动四角锚点调整斜切效果</span>
+                </div>
+                <div class="canvas-wrapper" id="canvasWrapper">
+                    <canvas id="mainCanvas"></canvas>
+                    <!-- 区域框选 -->
+                    <div class="selection-box" id="selectionBox">
+                        <div class="selection-handle nw"></div>
+                        <div class="selection-handle ne"></div>
+                        <div class="selection-handle sw"></div>
+                        <div class="selection-handle se"></div>
+                        <textarea class="inline-edit" id="inlineEdit" placeholder="输入文本..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧面板 -->
+            <aside class="right-panel">
+                <!-- 文本输入 -->
+                <section class="panel-section">
+                    <h3 class="section-title">文本输入</h3>
+                    <div class="text-input-area">
+                        <textarea id="textInput" placeholder="无选区时直接输入将自动在画布中央创建文本区..."></textarea>
+                        <div class="text-actions">
+                            <button class="btn btn-sm" id="btnClearText">清空</button>
+                            <button class="btn btn-sm" id="btnLoadFile">加载文件</button>
+                            <input type="file" id="fileInput" accept=".txt,.text" style="display:none">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 区域设置 -->
+                <section class="panel-section">
+                    <h3 class="section-title">当前区域</h3>
+                    <div class="region-info" id="regionInfo">
+                        <p class="no-region">暂无选中区域</p>
+                    </div>
+                    <div class="control-group" id="regionRotationControl" style="display:none">
+                        <label>
+                            旋转角度: <span id="regionRotationValue">0</span>°
+                            <input type="range" id="regionRotation" min="-45" max="45" value="0">
+                        </label>
+                    </div>
+                    <div class="region-actions" id="regionActions" style="display:none">
+                        <button class="btn btn-sm" id="btnCompleteRegion">完成</button>
+                        <button class="btn btn-sm btn-danger" id="btnDeleteRegion">删除区域</button>
+                    </div>
+                </section>
+
+                <!-- 批量处理 -->
+                <section class="panel-section">
+                    <h3 class="section-title">批量处理</h3>
+                    <div class="batch-section">
+                        <button class="btn btn-secondary" id="btnAddBatch">
+                            <span class="icon">➕</span> 添加到批量队列
+                        </button>
+                        <div class="batch-list" id="batchList">
+                            <p class="batch-empty">暂无批量任务</p>
+                        </div>
+                        <button class="btn btn-primary" id="btnProcessBatch" style="display:none">
+                            开始批量导出
+                        </button>
+                    </div>
+                </section>
+            </aside>
+        </main>
+
+        <!-- 状态栏 -->
+        <footer class="status-bar">
+            <span id="statusText">就绪</span>
+            <span id="fontCount">已加载字体: 0</span>
+        </footer>
+    </div>
+
+    <!-- 导出设置弹窗 -->
+    <div class="modal" id="exportModal" style="display: none;">
+        <div class="modal-content">
+            <h3>导出设置</h3>
+            <div class="modal-body">
+                <div class="control-group">
+                    <label>
+                        图片格式
+                        <select id="exportFormat" class="select">
+                            <option value="png">PNG</option>
+                            <option value="jpeg">JPEG</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="control-group">
+                    <label>
+                        图片质量: <span id="exportQualityValue">100</span>%
+                        <input type="range" id="exportQuality" min="50" max="100" value="100">
+                    </label>
+                </div>
+                <div class="control-group">
+                    <label>
+                        缩放比例: <span id="exportScaleValue">2</span>x
+                        <input type="range" id="exportScale" min="1" max="4" value="2">
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="btnCancelExport">取消</button>
+                <button class="btn btn-primary" id="btnConfirmExport">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载指示器 -->
+    <div class="loading-overlay" id="loadingOverlay" style="display:none">
+        <div class="spinner"></div>
+        <p id="loadingText">处理中...</p>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

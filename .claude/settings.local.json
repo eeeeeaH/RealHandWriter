@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xxd -l 100 C:Users29824OneDriveDesktoptest手写软件推荐字体楷体_kvenjoy_lht.gfont)",
+      "Bash(node --check js/app.js)",
+      "Bash(node --check /c/Users/29824/OneDrive/Desktop/test/手写软件/js/app.js)",
+      "Bash(find . -type f -name *.html -o -name *.js -o -name *.css -o -name *.md)",
+      "Bash(node -c js/app.js)",
+      "Bash(cp fonts/*.ttf public/assets/fonts/)",
+      "Bash(cp background/*.jpg public/assets/backgrounds/)",
+      "Bash(cp wuzi/*.png public/assets/smudge/)",
+      "Bash(mv public/js/app.js src/renderer/js/app.js)",
+      "Bash(mv public/css/style.css src/renderer/css/style.css)",
+      "Bash(mv public/index.html src/renderer/index.html)",
+      "Bash(mv public/assets/backgrounds/* src/renderer/assets/backgrounds/)",
+      "Bash(mv public/assets/smudge/* src/renderer/assets/smudge/)",
+      "Bash(npm run:*)",
+      "Bash(node --check \"c:/Users/29824/OneDrive/Desktop/test/RealHand Writer - 后端/src/renderer/js/app.js\")"
+    ]
+  }
+}
