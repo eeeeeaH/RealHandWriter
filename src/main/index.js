@@ -106,6 +106,7 @@ function createWindow() {
         minWidth: 800,
         minHeight: 600,
         title: 'RealHand Writer - 真实手写模拟器',
+        icon: path.join(__dirname, '../../icon.png'),
         webPreferences: {
             preload: PRELOAD_PATH,
             contextIsolation: true,
